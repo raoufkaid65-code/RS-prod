@@ -21,6 +21,7 @@ async function enter() {
   if (await api('/rest/v1/rpc/is_admin', {method: 'POST', body: {}}) !== true) { logout(); throw new Error('هذا الحساب ليس مديراً.'); }
   show(true);
   await load();
+  await loadOrders();
 }
 
 async function load() {
@@ -38,7 +39,7 @@ async function load() {
 
 function edit(p) {
   editing = p;
-  for (const n of ['name_ar', 'name_fr', 'brand', 'category', 'price', 'old_price', 'stock']) form[n].value = p[n] ?? '';
+  for (const n of ['name_ar', 'name_fr', 'brand', 'category', 'price', 'old_price', 'stock', 'desc_ar', 'desc_fr']) form[n].value = p[n] ?? '';
   form.is_new.checked = p.is_new;
   form.photo.value = '';
   $('#title').textContent = 'تعديل المنتج';
@@ -79,7 +80,7 @@ form.onsubmit = async e => {
   const data = {
     name_ar: form.name_ar.value.trim(), name_fr: form.name_fr.value.trim(), brand: form.brand.value.trim(),
     category: form.category.value, price: Number(form.price.value), old_price: Number(form.old_price.value) || null,
-    stock: Number(form.stock.value), is_new: form.is_new.checked
+    stock: Number(form.stock.value), is_new: form.is_new.checked, desc_ar: form.desc_ar.value.trim(), desc_fr: form.desc_fr.value.trim()
   };
   if (data.old_price && data.old_price <= data.price) return say('السعر قبل التخفيض يجب أن يكون أكبر من السعر.');
   $('#save').disabled = true; say('جارٍ الحفظ…');

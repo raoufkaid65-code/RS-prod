@@ -26,12 +26,17 @@
     <label>السعر (دج)<input name="price" type="number" min="1" required></label>
     <label>السعر قبل التخفيض (اختياري)<input name="old_price" type="number" min="1"></label>
     <label>الكمية (0 = غير متوفر)<input name="stock" type="number" min="0" required></label>
+    <label>الوصف بالعربية<textarea name="desc_ar"></textarea></label>
+    <label>الوصف بالفرنسية<textarea name="desc_fr"></textarea></label>
     <label>الصورة<input name="photo" type="file" accept="image/*"></label>
     <label class="check"><input name="is_new" type="checkbox"> منتج جديد</label>
     <button id="save">حفظ</button><button type="button" id="cancel">إلغاء</button>
   </form>
+  <h2>الطلبات</h2><button type="button" id="refresh">تحديث</button><div id="orders"></div>
+  <h2>الإحصائيات</h2><div id="stats"></div>
+  <h2>الزبائن</h2><div id="clients"></div>
   <h2>المنتجات</h2><div id="list"></div>
 </div>
 </main>
-<script src="config.js"></script><script src="admin.js"></script>
+<script src="config.js"></script><script src="orders.js"></script><script src="admin.js"></script>
 </body></html>
