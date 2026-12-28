@@ -1,6 +1,5 @@
-// املأ هذه القيم الثلاث فقط
 window.RS = {
-  url: '',      // Supabase Project URL
-  key: '',      // Supabase publishable (anon) key. لا تضع service_role أبداً
-  whatsapp: ''  // مثال: 213555123456
+  url: 'https://qkojsepkorhplywxdtpm.supabase.co',
+  key: 'sb_publishable_fKWD0VfW-_Q6EF33FwvNVg_l5DDWjni',
+  whatsapp: '213792616962'
 };
