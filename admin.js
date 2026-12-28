@@ -20,6 +20,7 @@ function reset() { editing = null; form.reset(); $('#title').textContent = 'من
 async function enter() {
   if (await api('/rest/v1/rpc/is_admin', {method: 'POST', body: {}}) !== true) { logout(); throw new Error('هذا الحساب ليس مديراً.'); }
   show(true);
+  await loadCatalog();
   await load();
   await loadOrders();
 }
@@ -56,7 +57,7 @@ async function remove(p) {
   if (!confirm('حذف ' + p.name_ar + '؟')) return;
   try {
     if (!(await api('/rest/v1/products?id=eq.' + p.id, {method: 'DELETE'})).length) throw new Error('لم يُحذف المنتج.');
-    await dropImage(p.image_url);
+    for (const l of [p.image_url, ...(p.images || [])]) await dropImage(l);
     reset(); say('تم الحذف.'); await load();
   } catch (e) { say(e.message); }
 }
@@ -85,11 +86,15 @@ form.onsubmit = async e => {
   if (data.old_price && data.old_price <= data.price) return say('السعر قبل التخفيض يجب أن يكون أكبر من السعر.');
   $('#save').disabled = true; say('جارٍ الحفظ…');
   try {
-    const file = form.photo.files[0];
-    if (file) data.image_url = await upload(file);
+    const files = [...form.photo.files].slice(0, 5);
+    if (files.length) {
+      const links = [];
+      for (const f of files) links.push(await upload(f));
+      [data.image_url, ...data.images] = links;
+    }
     const rows = await api('/rest/v1/products' + (editing ? '?id=eq.' + editing.id : ''), {method: editing ? 'PATCH' : 'POST', body: data});
     if (!rows.length) throw new Error('لم يُحفظ المنتج.');
-    if (file && editing) await dropImage(editing.image_url);
+    if (files.length && editing) for (const l of [editing.image_url, ...(editing.images || [])]) await dropImage(l);
     reset(); say('تم الحفظ ✅'); await load();
   } catch (err) { say(err.message); }
   $('#save').disabled = false;

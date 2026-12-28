@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin
+Sitemap: https://rs-prod.raoufkaid65.workers.dev/sitemap.xml
