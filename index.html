@@ -8,7 +8,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="RS prod"><meta property="og:url" content="https://rs-prod.rsprod.workers.dev/"><meta property="og:image" content="https://rs-prod.rsprod.workers.dev/logo.jpg">
 <meta property="og:description" content="Accessoires pour smartphones et électronique en Algérie">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"RS prod","url":"https://rs-prod.rsprod.workers.dev/","logo":"https://rs-prod.rsprod.workers.dev/logo.jpg","areaServed":"DZ"}</script>
-<link rel="icon" href="logo.jpg"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.jpg"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000000"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><strong class="logo" dir="ltr"><img src="logo.jpg" alt="">RS <span>prod</span></strong><div><button id="cartbtn"></button> <button id="lang"></button></div></header>
@@ -34,6 +34,14 @@
   <p id="msg" role="status"></p><a id="send" class="wa" hidden target="_blank" rel="noopener" data-t="send"></a>
 </dialog>
 <a id="wa" class="wa" hidden target="_blank" rel="noopener">WhatsApp</a>
-<footer dir="ltr">RS prod</footer>
-<script src="config.js"></script><script src="app.js"></script>
+<footer dir="ltr">RS prod<br><button type="button" id="trackbtn">تتبع طلبك / Suivre ma commande</button></footer>
+<dialog id="trackdlg"><button type="button" class="x">×</button>
+  <form id="track">
+    <input name="id" type="number" min="1" required placeholder="رقم الطلب / N° de commande">
+    <input name="phone" required pattern="0[5-7][0-9]{8}" inputmode="tel" placeholder="الهاتف / Téléphone">
+    <button>تتبع / Suivre</button>
+  </form>
+  <p id="trackmsg" role="status"></p>
+</dialog>
+<script src="config.js"></script><script src="app.js"></script><script src="track.js"></script>
 </body></html>

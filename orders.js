@@ -52,4 +52,17 @@ async function loadRates() {
     return node('div', {className: 'row'}, node('span', {textContent: `${r.code}. ${r.wilaya}`}), home, desk, save);
   }));
 }
+// ملف CSV يفتح في Excel؛ علامة ' تمنع تنفيذ نص الزبون كصيغة
+const cell = v => '"' + String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"';
+document.querySelector('#export').onclick = async () => {
+  try {
+    const orders = await api('/rest/v1/orders?select=*&order=created_at.desc&limit=1000');
+    const head = ['رقم', 'التاريخ', 'الزبون', 'الهاتف', 'الولاية', 'البلدية', 'العنوان', 'المنتجات', 'نوع التوصيل', 'سعر التوصيل', 'المجموع', 'الحالة'];
+    const rows = orders.map(o => [o.id, new Date(o.created_at).toLocaleDateString('fr-FR'), o.customer, o.phone, o.wilaya, o.commune, o.address,
+      o.items.map(i => `${i.name} x${i.qty}`).join(' | '), {home: 'المنزل', desk: 'المكتب'}[o.delivery_type], o.delivery_fee, o.total, o.status]);
+    const csv = '\ufeff' + [head, ...rows].map(r => r.map(cell).join(';')).join('\r\n');
+    const a = node('a', {href: URL.createObjectURL(new Blob([csv], {type: 'text/csv'})), download: 'rs-prod-orders.csv'});
+    a.click(); URL.revokeObjectURL(a.href);
+  } catch (e) { say(e.message); }
+};
 document.querySelector('#refresh').onclick = () => loadOrders().catch(e => say(e.message));
