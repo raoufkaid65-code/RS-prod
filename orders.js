@@ -17,7 +17,7 @@ async function loadOrders() {
     return node('div', {className: 'row'}, node('span', {},
       node('b', {textContent: `#${o.id} ${o.customer} (${new Date(o.created_at).toLocaleDateString('fr-FR')})`}), node('br'),
       `${o.wilaya} / ${o.commune}، ${o.address}`, node('br'),
-      o.items.map(i => `${i.name} × ${i.qty}${i.preorder ? ' (مسبق)' : ''}`).join('، '), node('br'), `${o.total} دج `,
+      o.items.map(i => `${i.name} × ${i.qty}${i.preorder ? ' (مسبق)' : ''}`).join('، '), node('br'), `${o.total} دج ${o.delivery_type ? `(توصيل ${o.delivery_type === 'home' ? 'للمنزل' : 'للمكتب'}: ${o.delivery_fee} دج) ` : ''}`,
       node('a', {href: 'https://wa.me/213' + o.phone.slice(1), textContent: o.phone, target: '_blank', rel: 'noopener'})), select);
   }));
 
@@ -31,9 +31,25 @@ async function loadOrders() {
   const line = text => node('p', {textContent: text});
   document.querySelector('#stats').replaceChildren(
     line(STATUS.map((s, i) => `${AR[i]}: ${orders.filter(o => o.status === s).length}`).join(' | ')),
-    line(`مبيعات الطلبات المسلّمة: ${delivered.reduce((n, o) => n + o.total, 0)} دج`),
+    line(`مبيعات الطلبات المسلّمة (دون التوصيل): ${delivered.reduce((n, o) => n + o.total - o.delivery_fee, 0)} دج`),
     line('الأكثر مبيعاً: ' + (Object.entries(sold).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, q]) => `${n} (${q})`).join('، ') || 'لا يوجد بعد')));
   document.querySelector('#clients').replaceChildren(...Object.entries(clients).map(([phone, c]) =>
     line(`${c.name}، ${phone}: عدد الطلبات ${c.count}، المجموع ${c.total} دج`)));
+}
+async function loadRates() {
+  const rows = await api('/rest/v1/delivery_rates?select=*&order=code');
+  document.querySelector('#rates').replaceChildren(...rows.map(r => {
+    const input = (v, label) => node('input', {type: 'number', min: 0, value: v ?? '', ariaLabel: label, placeholder: label, style: 'width:80px'});
+    const home = input(r.home_price, 'المنزل'), desk = input(r.desk_price, 'المكتب');
+    const num = i => i.value === '' ? null : Number(i.value);
+    const save = node('button', {type: 'button', textContent: 'حفظ', onclick: async () => {
+      try {
+        const done = await api('/rest/v1/delivery_rates?code=eq.' + r.code, {method: 'PATCH', body: {home_price: num(home), desk_price: num(desk)}});
+        if (!done.length) throw new Error('لم يُحفظ السعر.');
+        say('تم حفظ السعر ✅');
+      } catch (e) { say(e.message); }
+    }});
+    return node('div', {className: 'row'}, node('span', {textContent: `${r.code}. ${r.wilaya}`}), home, desk, save);
+  }));
 }
 document.querySelector('#refresh').onclick = () => loadOrders().catch(e => say(e.message));

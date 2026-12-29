@@ -23,6 +23,7 @@ async function enter() {
   await loadCatalog();
   await load();
   await loadOrders();
+  await loadRates();
 }
 
 async function load() {
