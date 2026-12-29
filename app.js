@@ -16,7 +16,7 @@ const price = n => n.toLocaleString('fr-FR') + (lang === 'ar' ? ' دج' : ' DA')
 function actions(p) {
   const t = T[lang];
   return el('div', {className: 'acts'},
-    el('button', {className: 'add', textContent: p.stock ? t.add : t.pre, onclick: () => { cart.set(p.id, Math.min((cart.get(p.id) || 0) + 1, 5)); changed(); }}),
+    el('button', {className: 'add', textContent: p.stock ? t.add : t.pre, onclick: () => { cart.set(p.id, Math.min((cart.get(p.id) || 0) + 1, 5)); changed(); window.ttq?.track('AddToCart', {content_id: String(p.id), content_type: 'product', value: p.price, currency: 'DZD'}); }}),
     el('button', {className: 'fav', textContent: favs.has(p.id) ? '♥' : '♡', ariaLabel: t.fav, onclick: () => { favs.delete(p.id) || favs.add(p.id); changed(); }}));
 }
 
@@ -153,6 +153,7 @@ $('#order').onsubmit = async e => {
       ...o.items.map(i => `- ${i.name} × ${i.qty} (${price(i.price)})${i.preorder ? ' [' + t.pre + ']' : ''}`),
       `${t.ship} ${t[data.p_delivery_type]}: ${price(o.fee)}`,
       `${t.total}: ${price(o.total)}`].join('\n');
+    window.ttq?.track('PlaceAnOrder', {value: o.total - o.fee, currency: 'DZD'});
     cart.clear(); form.reset(); changed();
     $('#msg').textContent = t.done + o.id;
     Object.assign($('#send'), {href: `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, hidden: false});
