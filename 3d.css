@@ -1,0 +1,4 @@
+/* الشعار فقط: قرص مجسم يدور يميناً ويساراً */
+.hero>img{animation:spin 6s ease-in-out infinite;box-shadow:1px 1px #2b7ae8,2px 2px #246cd0,3px 3px #1d5fb8,4px 4px #1853a3,5px 5px #13478e,6px 6px #0f3c79,7px 7px #0b3166,0 22px 45px #1d6fe899}
+@keyframes spin{0%,100%{transform:perspective(700px) rotateY(-35deg) translateY(0)}50%{transform:perspective(700px) rotateY(35deg) translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.hero>img{animation:none;transform:perspective(700px) rotateY(-20deg)}}
