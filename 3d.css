@@ -1,8 +1,18 @@
-.hero>img{animation:spin 6s ease-in-out infinite;box-shadow:1px 1px #2b7ae8,2px 2px #246cd0,3px 3px #1d5fb8,4px 4px #1853a3,5px 5px #13478e,6px 6px #0f3c79,7px 7px #0b3166,0 22px 45px #1d6fe899}
-@keyframes spin{0%,100%{transform:perspective(700px) rotateY(-35deg) translateY(0)}50%{transform:perspective(700px) rotateY(35deg) translateY(-10px)}}
+/* الشعار: قرص مجسم مع حلقة شحن */
+.hero>img{animation:spin 6s ease-in-out infinite,charge 2.4s ease-in-out infinite;box-shadow:0 0 0 3px #3ca0ff,0 0 30px #1d6fe899}
+@keyframes spin{0%,100%{transform:perspective(700px) rotateY(-35deg)}50%{transform:perspective(700px) rotateY(35deg)}}
+@keyframes charge{50%{box-shadow:0 0 0 3px #3ce0ff,0 0 0 14px #1d6fe833,0 0 60px #1d6fe8}}
+/* شريط «بطارية» في الأعلى يمتلئ مع التمرير */
+@supports (animation-timeline:scroll()){html::before{content:"";position:fixed;top:0;left:0;right:0;height:5px;z-index:50;background:linear-gradient(90deg,#1d6fe8,#00e0ff,#37e67a);transform-origin:left;animation:fill linear;animation-timeline:scroll()}}
+@keyframes fill{from{transform:scaleX(0)}}
+/* العنوان: تيار ضوئي */
+h1{background:linear-gradient(100deg,#3ca0ff 30%,#9ef0ff 50%,#3ca0ff 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:-250% 0}}
+/* بطاقات المنتجات */
+.grid article{border:1px solid #1d6fe866;box-shadow:0 10px 30px #1d6fe833}
+.grid article:active{transform:scale(.97);box-shadow:0 0 30px #00e0ff88}
+/* خلفية: موجات ضوئية */
 body{isolation:isolate}
-body::before,body::after{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none}
-body::before{background:radial-gradient(ellipse 45% 18% at 35% 40%,#1d6fe866,transparent 70%),radial-gradient(ellipse 40% 15% at 65% 65%,#00c2ff44,transparent 70%);animation:wave 12s ease-in-out infinite alternate}
-body::after{background:radial-gradient(ellipse 35% 14% at 60% 35%,#6a4dff40,transparent 70%),radial-gradient(ellipse 50% 16% at 40% 68%,#1d6fe83d,transparent 70%);animation:wave 17s ease-in-out infinite alternate-reverse}
+body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 45% 18% at 35% 40%,#1d6fe855,transparent 70%),radial-gradient(ellipse 40% 15% at 65% 65%,#00c2ff3d,transparent 70%);animation:wave 12s ease-in-out infinite alternate}
 @keyframes wave{from{transform:translate(-10%,6%) rotate(-18deg)}to{transform:translate(10%,-6%) rotate(18deg)}}
-@media (prefers-reduced-motion:reduce){body::before,body::after,.hero>img{animation:none}}
+@media (prefers-reduced-motion:reduce){body::before,.hero>img,h1{animation:none}}
